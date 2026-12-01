@@ -1,4 +1,5 @@
 import { useState } from "react";
+declare global { interface Window { kcode: { createProject: (input: { name: string; bundleId: string; platform: string; interface: string }) => Promise<{ canceled?: boolean; path?: string; error?: string }> } } }
 import {
   Activity, AlertCircle, Bot, ChevronDown, ChevronRight,
   CircleHelp, Cloud, Code2, FileCode2, Folder,
@@ -82,7 +83,7 @@ function App() {
                 <p>Version 0.1.0</p>
               </div>
               <div className="welcome-actions">
-                <button className="welcome-action" onClick={() => setWelcomeMessage("Create New Project is not implemented yet.")}>
+                <button className="welcome-action" onClick={async () => { const name = window.prompt("Product Name", "MyApp"); if (!name) return; const bundleId = window.prompt("Organization Identifier", "com.example.myapp"); if (!bundleId) return; const result = await window.kcode.createProject({ name, bundleId, platform: "iOS", interface: "SwiftUI" }); if (result.error) setWelcomeMessage(result.error); else if (result.path) { setProjectName(name); setBundleId(bundleId); setWelcomeMessage("Created project at " + result.path); setSection("Editor"); } }}>
                   <Plus size={15}/><span>Create New Project...</span>
                 </button>
                 <button className="welcome-action" onClick={() => setWelcomeMessage("Clone Git Repository is not implemented yet.")}>
