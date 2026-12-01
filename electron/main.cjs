@@ -2,6 +2,10 @@ const { app, BrowserWindow } = require("electron");
 const path = require("node:path");
 const { execFile } = require("node:child_process");
 
+// Ensure the shell, Dock, taskbar and native app menus identify the app by its product name.
+app.setName("Kcode Studio");
+app.setAppUserModelId("com.mac.core.kcodestudio");
+
 function applyWindowsRoundedCorners(window) {
   if (process.platform !== "win32" || window.isDestroyed()) return Promise.resolve(false);
 
