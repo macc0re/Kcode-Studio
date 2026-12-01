@@ -1,7 +1,7 @@
 import { useState } from "react";
 import {
   Activity, AlertCircle, Bot, ChevronDown, ChevronRight,
-  CircleHelp, Cloud, Code2, FileCode2, FilePlus2, Folder,
+  CircleHelp, Cloud, Code2, FileCode2, Folder,
   GitBranch, Github, LayoutDashboard, Plus,
   Search, Settings2, ShieldCheck, Smartphone, Sparkles,
   Terminal, Workflow, X
