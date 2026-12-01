@@ -15,7 +15,8 @@ function createWindow() {
     backgroundColor: (isMac || isWindows) ? "#00000000" : "#29292D",
     ...(isWindows ? {
       icon: path.join(__dirname, "..", "build", "icon.ico"),
-      backgroundMaterial: "acrylic"
+      backgroundMaterial: "acrylic",
+      roundedCorners: true
     } : {}),
     ...(isMac ? {
       transparent: true,
