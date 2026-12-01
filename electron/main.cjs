@@ -3,11 +3,11 @@ const path = require("node:path");
 
 function createWindow() {
   const window = new BrowserWindow({
-    width: 1440,
-    height: 900,
-    minWidth: 980,
-    minHeight: 640,
-    backgroundColor: "#111318",
+    width: 1080,
+    height: 650,
+    minWidth: 760,
+    minHeight: 520,
+    backgroundColor: "#171719",
     title: "Kcode Studio",
     ...(process.platform === "win32" ? { icon: path.join(__dirname, "..", "build", "icon.ico") } : {}),
     webPreferences: {
