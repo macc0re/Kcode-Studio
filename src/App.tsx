@@ -27,6 +27,7 @@ function App() {
   const [buildNumber, setBuildNumber] = useState("1");
   const [deployment, setDeployment] = useState("17.0");
   const [assistantPrompt, setAssistantPrompt] = useState("");
+  const [welcomeMessage, setWelcomeMessage] = useState("");
 
   const navItems: { label: Section; icon: typeof LayoutDashboard }[] = [
     { label: "Welcome", icon: LayoutDashboard },
@@ -44,8 +45,8 @@ function App() {
         <div className="titlebar-actions"><button className="icon-button" title="Help"><CircleHelp size={16}/></button><button className="icon-button" title="Settings"><Settings2 size={16}/></button><div className="avatar">MC</div></div>
       </header>
 
-      <div className="workspace">
-        <aside className="sidebar">
+      <div className={`workspace ${section === "Welcome" ? "welcome-workspace" : ""}`}>
+        {section !== "Welcome" && <aside className="sidebar">
           <div className="sidebar-label">WORKSPACE</div>
           {navItems.map(({ label, icon: Icon }) => (
             <button key={label} className={`nav-item ${section === label ? "selected" : ""}`} onClick={() => setSection(label)}>
@@ -61,31 +62,48 @@ function App() {
             </button>
           ))}
           <div className="sidebar-bottom"><div className="connection"><span className="status-dot"/>GitHub not connected</div><span className="muted tiny">Connect a repository to begin</span></div>
-        </aside>
+        </aside>}
 
-        <main className="main-panel">
-          <div className="tabbar">
+        <main className={`main-panel ${section === "Welcome" ? "welcome-main" : ""}`}>
+          {section !== "Welcome" && <div className="tabbar">
             <div className="tab active-tab"><Code2 size={14}/><span>{section}</span><X size={12} className="tab-close"/></div>
             <div className="tab-spacer"/>
             <button className="toolbar-button"><Search size={15}/></button>
             <button className="toolbar-button"><GitBranch size={15}/><span>main</span></button>
-          </div>
+          </div>}
 
           {section === "Welcome" && <section className="welcome-page">
-            <div className="welcome-hero">
-              <div className="hero-icon"><Code2 size={30}/></div>
-              <div className="eyebrow">MAC.CORE</div>
-              <h1>Build something<br/><span>extraordinary.</span></h1>
-              <p>Your Swift development workspace on Windows.<br/>Edit locally. Build remotely. Ship with confidence.</p>
-              <div className="hero-actions"><button className="primary-button" onClick={() => setSection("Editor")}><FilePlus2 size={16}/> Open Editor</button><button className="secondary-button" onClick={() => setSection("Project Settings")}><Plus size={16}/> Configure Project</button></div>
+            <div className="welcome-heading">
+              <div className="welcome-logo"><Code2 size={34}/></div>
+              <h1>Welcome to Kcode</h1>
+              <p>Develop, build, and manage your Apple platform projects.</p>
             </div>
-            <div className="welcome-grid">
-              <button className="welcome-card" onClick={() => setSection("Editor")}><div className="card-icon blue"><Code2 size={18}/></div><strong>Start coding</strong><span>Open your Swift source files and edit your project.</span><ChevronRight size={15}/></button>
-              <button className="welcome-card" onClick={() => setSection("Project Settings")}><div className="card-icon purple"><Settings2 size={18}/></div><strong>Project settings</strong><span>Configure bundle ID, version and deployment target.</span><ChevronRight size={15}/></button>
-              <button className="welcome-card" onClick={() => setSection("AI Assistant")}><div className="card-icon amber"><Sparkles size={18}/></div><strong>AI assistant</strong><span>Plan changes and understand build errors.</span><ChevronRight size={15}/></button>
+            <div className="welcome-content">
+              <div className="welcome-actions">
+                <button className="welcome-action" onClick={() => setWelcomeMessage("Create New Project will be implemented in the next project workflow phase.")}>
+                  <span className="welcome-action-icon"><Plus size={19}/></span>
+                  <span><strong>Create New Project</strong><small>Start a new project from a template</small></span>
+                  <ChevronRight size={16}/>
+                </button>
+                <button className="welcome-action" onClick={() => setWelcomeMessage("Clone Git Repository is the next implementation phase.")}>
+                  <span className="welcome-action-icon"><Github size={19}/></span>
+                  <span><strong>Clone Git Repository</strong><small>Download a project from GitHub or another Git host</small></span>
+                  <ChevronRight size={16}/>
+                </button>
+                <button className="welcome-action" onClick={() => setWelcomeMessage("Open Existing Project will be connected to the local file system after Git integration.")}>
+                  <span className="welcome-action-icon"><Folder size={19}/></span>
+                  <span><strong>Open Existing Project</strong><small>Open a project already on this computer</small></span>
+                  <ChevronRight size={16}/>
+                </button>
+              </div>
+              <div className="recent-projects">
+                <div className="recent-heading"><strong>Recent Projects</strong><button onClick={() => setWelcomeMessage("There are no recent projects yet.")}>Clear Recent</button></div>
+                <div className="recent-empty"><Folder size={25}/><strong>No Recent Projects</strong><span>Projects you open will appear here.</span></div>
+              </div>
             </div>
-            <div className="setup-note"><Github size={17}/><div><strong>GitHub integration is coming next</strong><span>Connect a repository to sync code and trigger macOS builds.</span></div><span className="coming-soon">UP NEXT</span></div>
-          </section>}
+            {welcomeMessage && <div className="welcome-message"><span>{welcomeMessage}</span><button onClick={() => setWelcomeMessage("")} aria-label="Dismiss"><X size={14}/></button></div>}
+            <div className="welcome-footer"><span>Kcode Studio</span><span>Mac.Core</span><span className="welcome-footer-spacer"/><span>Version 0.1.0</span></div>
+          </section>
 
           {section === "Editor" && <section className="editor-view">
             <div className="editor-toolbar"><div><FileCode2 size={15}/><strong>{activeFile}</strong><span className="muted">· Swift</span></div><div className="editor-tools"><button className="toolbar-button"><Search size={14}/></button><button className="toolbar-button"><Sparkles size={14}/></button></div></div>
@@ -111,11 +129,12 @@ function App() {
 
           {section === "Builds" && <section className="builds-view"><div className="page-heading"><div className="eyebrow">CONTINUOUS INTEGRATION</div><h2>Builds</h2><p>Build your iOS app remotely using macOS runners.</p></div><div className="build-empty"><div className="build-empty-icon"><Workflow size={25}/></div><h3>No builds yet</h3><p>Connect a GitHub repository to generate a workflow and start your first build.</p><button className="primary-button" onClick={() => setSection("Welcome")}><Github size={16}/> Connect GitHub</button></div><div className="build-info"><div><Cloud size={17}/><strong>Remote build environment</strong></div><span>GitHub Actions · macOS · Xcode</span></div></section>}
 
-          <div className="bottom-panel" style={{height: showConsole ? 142 : 36}}>
+          {section !== "Welcome" && <div className="bottom-panel" style={{height: showConsole ? 142 : 36}}>
             <div className="bottom-panel-header"><div><button className="panel-tab active"><Terminal size={13}/> Console</button><button className="panel-tab"><AlertCircle size={13}/> Problems <span className="count">0</span></button></div><button className="toolbar-button" onClick={() => setShowConsole(!showConsole)}>{showConsole ? <ChevronDown size={14}/> : <ChevronRight size={14}/>}</button></div>
             {showConsole && <div className="console-content"><span className="console-muted">Kcode Studio 0.1.0</span><br/><span className="console-muted">Workspace initialized. Connect GitHub to load a project and enable remote builds.</span><br/><span className="console-prompt">›</span><span className="console-cursor"/></div>}
           </div>
-          <footer className="statusbar"><span><span className="status-dot"/> Ready</span><span><GitBranch size={12}/> main</span><span><Cloud size={12}/> Not connected</span><span className="status-spacer"/><span>Kcode Studio · Mac.Core</span></footer>
+          } 
+          {section !== "Welcome" && <footer className="statusbar"><span><span className="status-dot"/> Ready</span><span><GitBranch size={12}/> main</span><span><Cloud size={12}/> Not connected</span><span className="status-spacer"/><span>Kcode Studio · Mac.Core</span></footer>
         </main>
       </div>
     </div>
