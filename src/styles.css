@@ -262,3 +262,5 @@ h1 span{color:#8bbcff}
   background: rgba(35,35,39,0.68);
   border-color: rgba(255,255,255,0.20);
 }
+
+html, body { background: transparent !important; }
