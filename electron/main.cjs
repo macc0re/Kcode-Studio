@@ -12,7 +12,7 @@ function createWindow() {
     minHeight: 520,
     show: false,
     title: "Kcode Studio",
-    backgroundColor: isMac ? "#00000000" : "#29292D",
+    backgroundColor: (isMac || isWindows) ? "#00000000" : "#29292D",
     ...(isWindows ? {
       icon: path.join(__dirname, "..", "build", "icon.ico"),
       backgroundMaterial: "acrylic"
@@ -30,9 +30,18 @@ function createWindow() {
     }
   });
 
+  // Apply Windows 11 Acrylic before the first renderer frame.
+  // The Welcome CSS reveals this native material only in the Recent Projects pane.
+  if (isWindows && typeof window.setBackgroundMaterial === "function") {
+    window.setBackgroundMaterial("acrylic");
+  }
+
   // Wait for the renderer's first completed frame before exposing the window.
   // This avoids showing the uncomposited fallback background on first launch.
   window.once("ready-to-show", () => {
+    if (isWindows && !window.isDestroyed() && typeof window.setBackgroundMaterial === "function") {
+      window.setBackgroundMaterial("acrylic");
+    }
     if (isMac && !window.isDestroyed()) {
       window.setBackgroundColor("#00000000");
       window.setVibrancy("under-window");
