@@ -8,6 +8,8 @@ function createWindow() {
     minWidth: 760,
     minHeight: 520,
     backgroundColor: "#171719",
+    ...(process.platform === "darwin" ? { vibrancy: "under-window", visualEffectState: "active" } : {}),
+    ...(process.platform === "win32" ? { backgroundMaterial: "acrylic" } : {}),
     title: "Kcode Studio",
     ...(process.platform === "win32" ? { icon: path.join(__dirname, "..", "build", "icon.ico") } : {}),
     webPreferences: {
