@@ -264,3 +264,31 @@ h1 span{color:#8bbcff}
 }
 
 html, body { background: transparent !important; }
+
+
+/* Fix Welcome translucency: keep the native OS blur visible, with a dark Xcode-like tint. */
+.welcome-shell,
+.welcome-shell .workspace,
+.welcome-shell .main-panel,
+.welcome-shell .welcome-workspace,
+.welcome-shell .welcome-main,
+.welcome-shell .welcome-page {
+  background: transparent !important;
+}
+.welcome-shell .welcome-left {
+  background: rgba(20, 20, 22, 0.66) !important;
+}
+.welcome-shell .welcome-right {
+  background: rgba(24, 27, 28, 0.58) !important;
+  border-left: 1px solid rgba(255,255,255,0.16);
+}
+.welcome-shell .welcome-action {
+  background: rgba(58, 58, 62, 0.62) !important;
+  border-color: rgba(255,255,255,0.16);
+}
+.welcome-shell .welcome-action:hover {
+  background: rgba(76, 76, 81, 0.72) !important;
+}
+.welcome-shell .recent-heading {
+  border-bottom-color: rgba(255,255,255,0.18);
+}
