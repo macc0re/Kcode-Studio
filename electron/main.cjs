@@ -9,6 +9,7 @@ function createWindow() {
     minHeight: 640,
     backgroundColor: "#111318",
     title: "Kcode Studio",
+    ...(process.platform === "win32" ? { icon: path.join(__dirname, "..", "build", "icon.ico") } : {}),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
