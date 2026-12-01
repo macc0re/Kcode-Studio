@@ -74,7 +74,7 @@ function App() {
           {section === "Welcome" && <section className="welcome-page">
             <div className="welcome-hero">
               <div className="hero-icon"><Code2 size={30}/></div>
-              <div className="eyebrow">MAC.CORE PRESENTS</div>
+              <div className="eyebrow">MAC.CORE</div>
               <h1>Build something<br/><span>extraordinary.</span></h1>
               <p>Your Swift development workspace on Windows.<br/>Edit locally. Build remotely. Ship with confidence.</p>
               <div className="hero-actions"><button className="primary-button" onClick={() => setSection("Editor")}><FilePlus2 size={16}/> Open Editor</button><button className="secondary-button" onClick={() => setSection("Project Settings")}><Plus size={16}/> Configure Project</button></div>
