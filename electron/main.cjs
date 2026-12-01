@@ -2,14 +2,27 @@ const { app, BrowserWindow } = require("electron");
 const path = require("node:path");
 
 function createWindow() {
+  const isMac = process.platform === "darwin";
+  const isWindows = process.platform === "win32";
+
   const window = new BrowserWindow({
     width: 1080,
     height: 650,
     minWidth: 760,
     minHeight: 520,
-    backgroundColor: "#29292D",
+    show: false,
     title: "Kcode Studio",
-    ...(process.platform === "win32" ? { icon: path.join(__dirname, "..", "build", "icon.ico") } : {}),
+    backgroundColor: isMac ? "#00000000" : "#29292D",
+    ...(isWindows ? {
+      icon: path.join(__dirname, "..", "build", "icon.ico"),
+      backgroundMaterial: "acrylic"
+    } : {}),
+    ...(isMac ? {
+      transparent: true,
+      vibrancy: "under-window",
+      visualEffectState: "active",
+      roundedCorners: true
+    } : {}),
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false,
@@ -17,15 +30,29 @@ function createWindow() {
     }
   });
 
+  // Wait for the renderer's first completed frame before exposing the window.
+  // This avoids showing the uncomposited fallback background on first launch.
+  window.once("ready-to-show", () => {
+    if (isMac && !window.isDestroyed()) {
+      window.setBackgroundColor("#00000000");
+      window.setVibrancy("under-window");
+      window.setVisualEffectState("active");
+    }
+    if (!window.isDestroyed()) window.show();
+  });
+
   if (!app.isPackaged) {
     window.loadURL("http://localhost:5173");
   } else {
     window.loadFile(path.join(__dirname, "..", "dist", "index.html"));
   }
+
+  return window;
 }
 
 app.whenReady().then(() => {
   createWindow();
+
   app.on("activate", () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();
   });
