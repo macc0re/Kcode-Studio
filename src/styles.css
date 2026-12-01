@@ -227,3 +227,38 @@ h1 span{color:#8bbcff}
   .welcome-right{border-left:0;border-top:1px solid #ffffff18;padding:16px 24px;min-height:220px}
   .recent-empty{min-height:160px}
 }
+
+
+/* Native desktop backdrop: let the OS render the material behind the window. */
+.welcome-shell,
+.welcome-shell .welcome-workspace,
+.welcome-shell .welcome-main,
+.welcome-shell .welcome-page {
+  background: transparent !important;
+}
+.welcome-shell .welcome-page {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.welcome-shell .welcome-left {
+  background: rgba(22, 22, 25, 0.28);
+}
+.welcome-shell .welcome-right {
+  background: rgba(28, 34, 34, 0.22);
+  border-left: 1px solid rgba(255,255,255,0.18);
+}
+.welcome-shell .welcome-action {
+  background: rgba(255,255,255,0.10);
+  border-color: rgba(255,255,255,0.14);
+  box-shadow: inset 0 1px rgba(255,255,255,0.10);
+}
+.welcome-shell .welcome-action:hover {
+  background: rgba(255,255,255,0.18);
+}
+.welcome-shell .recent-heading {
+  border-bottom-color: rgba(255,255,255,0.24);
+}
+.welcome-shell .welcome-message {
+  background: rgba(35,35,39,0.68);
+  border-color: rgba(255,255,255,0.20);
+}
