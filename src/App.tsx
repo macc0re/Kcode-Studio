@@ -1,8 +1,8 @@
 import { useState } from "react";
 import {
-  Activity, AlertCircle, Bot, Box, ChevronDown, ChevronRight,
+  Activity, AlertCircle, Bot, ChevronDown, ChevronRight,
   CircleHelp, Cloud, Code2, FileCode2, FilePlus2, Folder,
-  GitBranch, Github, Hammer, LayoutDashboard, Play, Plus,
+  GitBranch, Github, LayoutDashboard, Plus,
   Search, Settings2, ShieldCheck, Smartphone, Sparkles,
   Terminal, Workflow, X
 } from "lucide-react";
