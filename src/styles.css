@@ -176,3 +176,54 @@ h1 span{color:#8bbcff}
 .welcome-footer{display:flex;align-items:center;gap:15px;margin-top:auto;padding:20px 0 0;color:#77777d;font-size:9px}
 .welcome-footer-spacer{flex:1}
 @media(max-width:900px){.welcome-page{padding:35px 25px 18px}.welcome-content{grid-template-columns:1fr;gap:24px}.recent-projects{border-left:0;border-top:1px solid #414145;padding:18px 0 0;min-height:190px}.recent-empty{height:135px}.welcome-heading{padding-bottom:28px}}
+
+
+/* Xcode 16 Welcome window — compact native-style composition */
+.welcome-shell>.titlebar{display:none}
+.welcome-shell .workspace{background:#171719}
+.welcome-shell .main-panel{background:#171719}
+.welcome-shell .welcome-page{
+  position:relative;display:grid;grid-template-columns:minmax(360px, 1.08fr) minmax(300px,.92fr);
+  align-items:stretch;max-width:none;width:100%;margin:0;padding:34px 0 0;overflow:hidden;
+  background:linear-gradient(112deg,#17151f 0%,#1b1924 49%,#202e2c 100%);
+}
+.welcome-left{display:flex;flex-direction:column;align-items:center;padding:10px 42px 34px}
+.welcome-brand{display:flex;flex-direction:column;align-items:center;text-align:center;margin:0 0 27px}
+.welcome-xcode-icon{display:block;width:112px;height:112px;object-fit:contain;margin:0 0 8px;filter:drop-shadow(0 7px 13px #0007)}
+.welcome-brand h1{font-size:29px;line-height:1.12;letter-spacing:-.7px;font-weight:650;color:#f5f5f7;margin:0}
+.welcome-brand p{font-size:12px;line-height:1.4;color:#aaa9b2;margin:5px 0 0}
+.welcome-actions{width:min(100%,430px);display:flex;flex-direction:column;gap:5px}
+.welcome-action{
+  min-height:43px;width:100%;display:flex;align-items:center;gap:10px;padding:0 12px;
+  text-align:left;background:#ffffff0a;border:1px solid #ffffff08;border-radius:7px;
+  color:#e8e7ec;font-size:13px;font-weight:500;box-shadow:inset 0 1px #ffffff08;
+  transition:background .12s,border-color .12s;
+}
+.welcome-action:hover{background:#ffffff16;border-color:#ffffff20}
+.welcome-action>svg{color:#b7b5c0;flex-shrink:0}
+.welcome-action span{flex:1}
+.welcome-right{
+  min-width:0;padding:0 30px 24px 27px;
+  background:linear-gradient(145deg,#1c2828 0%,#203a35 100%);
+  border-left:1px solid #ffffff14;
+}
+.recent-heading{height:34px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #ffffff24}
+.recent-heading strong{font-size:12px;color:#f0eff2;font-weight:600}
+.recent-heading button{font-size:10px;color:#69b9ff;border:0;background:transparent;padding:3px 0}
+.recent-heading button:hover{color:#a5d6ff}
+.recent-empty{height:calc(100% - 34px);min-height:220px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;color:#a3aaa8}
+.recent-empty strong{font-size:11px;font-weight:500;color:#d0d3d1}
+.welcome-message{
+  position:absolute;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 36px);
+  margin:0;padding:7px 10px;border:1px solid #ffffff22;border-radius:6px;background:#28282cdd;
+  color:#e4e4e8;font-size:10px;display:flex;align-items:center;gap:12px;box-shadow:0 4px 16px #0005
+}
+.welcome-message button{border:0;background:transparent;color:#c4c4ca;display:grid;place-items:center}
+@media(max-width:780px){
+  .welcome-shell .welcome-page{grid-template-columns:1fr;overflow:auto;padding-top:18px}
+  .welcome-left{padding:8px 24px 26px}
+  .welcome-xcode-icon{width:88px;height:88px}
+  .welcome-brand{margin-bottom:20px}
+  .welcome-right{border-left:0;border-top:1px solid #ffffff18;padding:16px 24px;min-height:220px}
+  .recent-empty{min-height:160px}
+}
