@@ -134,7 +134,7 @@ function App() {
             {showConsole && <div className="console-content"><span className="console-muted">Kcode Studio 0.1.0</span><br/><span className="console-muted">Workspace initialized. Connect GitHub to load a project and enable remote builds.</span><br/><span className="console-prompt">›</span><span className="console-cursor"/></div>}
           </div>
           } 
-          {section !== "Welcome" && <footer className="statusbar"><span><span className="status-dot"/> Ready</span><span><GitBranch size={12}/> main</span><span><Cloud size={12}/> Not connected</span><span className="status-spacer"/><span>Kcode Studio · Mac.Core</span></footer>
+          {section !== "Welcome" && <footer className="statusbar"><span><span className="status-dot"/> Ready</span><span><GitBranch size={12}/> main</span><span><Cloud size={12}/> Not connected</span><span className="status-spacer"/><span>Kcode Studio · Mac.Core</span></footer>}
         </main>
       </div>
     </div>
