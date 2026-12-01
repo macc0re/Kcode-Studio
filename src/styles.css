@@ -55,3 +55,91 @@ h1{font-size:43px;line-height:1.1;letter-spacing:-1.8px;margin:0;color:#f1f2f7}h
 .bottom-panel{flex-shrink:0;border-top:1px solid #30333d;background:#15171d;display:flex;flex-direction:column;transition:height .15s}.bottom-panel-header{height:35px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:0 12px}.bottom-panel-header>div{display:flex;gap:15px}.panel-tab{display:flex;align-items:center;gap:6px;background:transparent;border:0;color:#818999;font-size:10px;padding:7px 3px}.panel-tab.active{color:#dce1ef}.count{background:#303541;border-radius:8px;padding:1px 5px;font-size:9px}.console-content{padding:4px 15px;font:10px/1.9 "DM Mono",monospace;color:#b7bdcb}.console-muted{color:#737d90}.console-prompt{color:#92a7ff;margin-right:7px}.console-cursor{display:inline-block;width:6px;height:11px;background:#91a5ff;vertical-align:middle}
 .statusbar{height:24px;flex-shrink:0;background:#252b3b;border-top:1px solid #343b52;display:flex;align-items:center;gap:17px;padding:0 12px;color:#b5bfdc;font-size:9px}.statusbar span{display:flex;align-items:center;gap:6px}.statusbar .status-dot{background:#8ac69b}.status-spacer{flex:1}
 @media(max-width:1100px){.sidebar{width:190px}.welcome-page{padding:32px 28px}.welcome-grid{grid-template-columns:1fr 1fr}.welcome-card:last-child{display:none}}
+
+/* Xcode-inspired neutral macOS appearance */
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Arial,sans-serif;color:#e6e6e8;background:#1c1c1e}
+body,.app-shell,.main-panel{background:#1c1c1e}
+.titlebar{background:#29292b;border-bottom-color:#3a3a3c}
+.brand-mark{background:#3478d4;border-radius:7px}
+.version-tag,.prototype-tag,.coming-soon{background:#3a3a3c;color:#b8b8bd}
+.titlebar-center{color:#dedee2}
+.sidebar{background:#252527;border-right-color:#3a3a3c}
+.sidebar-label{color:#929297}
+.nav-item,.file-item{color:#c1c1c6}
+.nav-item:hover,.file-item:hover{background:#343437;color:#fff}
+.nav-item.selected{background:#3b3b3e;color:#fff}
+.nav-item.selected svg{color:#75aef5}
+.nav-dot{background:#0a84ff}
+.project-root{color:#e1e1e4}
+.file-item svg{color:#9b9ba1}
+.active-file{background:#343b45;color:#fff}
+.sidebar-divider,.sidebar-bottom{border-color:#3a3a3c}
+.sidebar-divider{background:#3a3a3c}
+.connection{color:#c2c2c7}
+.status-dot{background:#8e8e93}
+.main-panel{background:#1c1c1e}
+.tabbar{background:#29292b;border-bottom-color:#3a3a3c}
+.tab{color:#a7a7ad;border-right-color:#3a3a3c}
+.active-tab{color:#f2f2f4;border-bottom-color:#0a84ff}
+.icon-button,.toolbar-button{color:#b5b5ba}
+.icon-button:hover,.toolbar-button:hover{background:#3b3b3e;color:#fff}
+.welcome-page{color:#e6e6e8}
+.hero-icon{background:#30343a;color:#8bbcff;border:1px solid #454950}
+.eyebrow{color:#9a9a9f}
+h1{color:#f5f5f7}
+h1 span{color:#8bbcff}
+.welcome-hero p,.page-heading p{color:#a1a1a6}
+.primary-button{background:#0a84ff;color:white}
+.primary-button:hover{background:#3195ff}
+.secondary-button{background:#353538;border-color:#48484b;color:#f0f0f2}
+.secondary-button:hover{background:#414145}
+.welcome-card{background:#29292b;border-color:#414145}
+.welcome-card:hover{border-color:#5b8fc8;background:#303034}
+.welcome-card span{color:#a5a5aa}
+.welcome-card>svg{color:#8c8c92}
+.card-icon.blue{background:#303b49;color:#8bbcff}
+.card-icon.purple{background:#393a3d;color:#c4c4c9}
+.card-icon.amber{background:#403a30;color:#e0bd82}
+.setup-note{background:#29292b;border-color:#414145;color:#8bbcff}
+.setup-note strong{color:#e4e4e7}
+.setup-note span{color:#a5a5aa}
+.editor-toolbar{border-bottom-color:#3a3a3c}
+.editor-toolbar svg{color:#8bbcff}
+.code-area{background:#1e1e20}
+.line-numbers{color:#77777d}
+.code-area pre{color:#e2e2e5}
+.tok-purple{color:#d0a0e8}
+.tok-blue{color:#82b8ff}
+.tok-yellow{color:#f0ce83}
+.tok-green{color:#a3cf9b}
+.editor-status{border-top-color:#3a3a3c;color:#929297}
+.settings-card{background:#29292b;border-color:#414145}
+.settings-card h3 svg{color:#8bbcff}
+.field-grid label{color:#c2c2c7}
+.field-grid input,.field-grid select{background:#1e1e20;border-color:#48484b;color:#f0f0f2}
+.field-grid input:focus,.field-grid select:focus{border-color:#0a84ff}
+.helper-text,.muted{color:#9b9ba1}
+.assistant-header{border-bottom-color:#3a3a3c}
+.assistant-avatar{background:#34383d;color:#9bc7ff}
+.prototype-tag{color:#b8b8bd;background:#3a3a3c}
+.assistant-empty>svg{color:#8bbcff}
+.suggestions button{background:#303034;border-color:#48484b;color:#d6d6da}
+.suggestions button:hover{border-color:#0a84ff}
+.prompt-box{border-color:#48484b;background:#29292b}
+.prompt-box textarea{color:#f0f0f2}
+.send-button{background:#0a84ff}
+.build-empty{border-color:#505055}
+.build-empty-icon{background:#303b49;color:#8bbcff}
+.build-info{border-color:#414145;color:#c3c3c8}
+.build-info svg{color:#8bbcff}
+.bottom-panel{border-top-color:#3a3a3c;background:#252527}
+.bottom-panel-header{background:#29292b}
+.panel-tab{color:#a1a1a6}
+.panel-tab.active{color:#f0f0f2}
+.count{background:#414145}
+.console-content{color:#c5c5ca}
+.console-muted{color:#929297}
+.console-prompt{color:#8bbcff}
+.console-cursor{background:#0a84ff}
+.statusbar{background:#303b49;border-top-color:#46586e;color:#d0dff0}
+.statusbar .status-dot{background:#7acb91}
