@@ -19,10 +19,14 @@ jobs:
   build-windows:
     runs-on: windows-latest
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-        with:
-          ref: main
+      - name: Download source archive
+        shell: pwsh
+        run: |
+          $archive = Join-Path $env:RUNNER_TEMP "kcode-source.zip"
+          Invoke-WebRequest -Uri "https://github.com/macc0re/Kcode-Studio/archive/refs/heads/main.zip" -OutFile $archive
+          Expand-Archive -Path $archive -DestinationPath $env:RUNNER_TEMP -Force
+          $source = Join-Path $env:RUNNER_TEMP "Kcode-Studio-main"
+          Copy-Item -Path (Join-Path $source "*") -Destination $env:GITHUB_WORKSPACE -Recurse -Force
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
