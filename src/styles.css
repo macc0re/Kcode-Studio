@@ -143,3 +143,36 @@ h1 span{color:#8bbcff}
 .console-cursor{background:#0a84ff}
 .statusbar{background:#303b49;border-top-color:#46586e;color:#d0dff0}
 .statusbar .status-dot{background:#7acb91}
+
+
+/* Xcode-style Welcome window */
+.welcome-workspace{background:#1e1e20}
+.welcome-main{background:#1e1e20}
+.welcome-page{position:relative;display:flex;flex-direction:column;max-width:1120px;padding:54px 64px 22px;overflow:auto}
+.welcome-heading{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 42px}
+.welcome-logo{width:66px;height:66px;border-radius:17px;background:linear-gradient(145deg,#383a3e,#252629);border:1px solid #515156;color:#e6e6e8;display:grid;place-items:center;margin-bottom:20px;box-shadow:0 8px 24px #0005}
+.welcome-heading h1{font-size:30px;line-height:1.2;letter-spacing:-.7px;font-weight:600;color:#f5f5f7;margin:0}
+.welcome-heading p{font-size:13px;color:#a1a1a6;margin:10px 0 0}
+.welcome-content{display:grid;grid-template-columns:minmax(320px,1fr) minmax(300px,1fr);gap:34px;max-width:850px;width:100%;margin:0 auto}
+.welcome-actions{display:flex;flex-direction:column;gap:10px}
+.welcome-action{width:100%;min-height:76px;display:flex;align-items:center;gap:14px;padding:13px 15px;text-align:left;background:#29292b;border:1px solid #454548;border-radius:8px;color:#f1f1f3;transition:background .12s,border-color .12s}
+.welcome-action:hover{background:#333336;border-color:#6a6a70}
+.welcome-action>span:nth-child(2){display:flex;flex-direction:column;gap:5px;flex:1}
+.welcome-action strong{font-size:13px;font-weight:600}
+.welcome-action small{font-size:10px;color:#a7a7ad;line-height:1.4}
+.welcome-action>svg{color:#8e8e93}
+.welcome-action-icon{width:37px;height:37px;display:grid;place-items:center;border-radius:8px;background:#3a3a3e;color:#d5d5da;flex-shrink:0}
+.welcome-action:nth-child(2) .welcome-action-icon{color:#9bc6ff;background:#303b49}
+.recent-projects{min-height:245px;border-left:1px solid #414145;padding-left:30px}
+.recent-heading{height:40px;display:flex;align-items:flex-start;justify-content:space-between;border-bottom:1px solid #414145}
+.recent-heading strong{font-size:12px;color:#e4e4e7;font-weight:600}
+.recent-heading button{font-size:10px;color:#8bbcff;border:0;background:transparent;padding:0}
+.recent-heading button:hover{color:#b7d6ff}
+.recent-empty{height:190px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;color:#77777d}
+.recent-empty strong{font-size:11px;font-weight:500;color:#b3b3b8}
+.recent-empty span{font-size:10px;color:#85858b}
+.welcome-message{max-width:850px;width:100%;margin:20px auto 0;padding:10px 12px;border:1px solid #4a4a50;border-radius:6px;background:#29292b;color:#c9c9ce;font-size:10px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.welcome-message button{border:0;background:transparent;color:#a5a5aa;display:grid;place-items:center}
+.welcome-footer{display:flex;align-items:center;gap:15px;margin-top:auto;padding:20px 0 0;color:#77777d;font-size:9px}
+.welcome-footer-spacer{flex:1}
+@media(max-width:900px){.welcome-page{padding:35px 25px 18px}.welcome-content{grid-template-columns:1fr;gap:24px}.recent-projects{border-left:0;border-top:1px solid #414145;padding:18px 0 0;min-height:190px}.recent-empty{height:135px}.welcome-heading{padding-bottom:28px}}
