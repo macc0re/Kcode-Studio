@@ -103,7 +103,7 @@ function App() {
             </div>
             {welcomeMessage && <div className="welcome-message"><span>{welcomeMessage}</span><button onClick={() => setWelcomeMessage("")} aria-label="Dismiss"><X size={14}/></button></div>}
             <div className="welcome-footer"><span>Kcode Studio</span><span>Mac.Core</span><span className="welcome-footer-spacer"/><span>Version 0.1.0</span></div>
-          </section>
+          </section>}
 
           {section === "Editor" && <section className="editor-view">
             <div className="editor-toolbar"><div><FileCode2 size={15}/><strong>{activeFile}</strong><span className="muted">· Swift</span></div><div className="editor-tools"><button className="toolbar-button"><Search size={14}/></button><button className="toolbar-button"><Sparkles size={14}/></button></div></div>
