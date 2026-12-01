@@ -319,9 +319,9 @@ html, body, #root {
   border-radius: inherit;
   overflow: hidden;
 }
-/* Left pane: solid grey, not translucent. */
+/* Left pane: dark graphite grey, fully opaque. Acrylic is reserved for Recent Projects. */
 .welcome-shell .welcome-left {
-  background: #77787b !important;
+  background: #303034 !important;
 }
 /* Right pane: only this region reveals the Windows DWM Acrylic material. */
 .welcome-shell .welcome-right {
