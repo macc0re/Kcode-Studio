@@ -292,3 +292,37 @@ html, body { background: transparent !important; }
 .welcome-shell .recent-heading {
   border-bottom-color: rgba(255,255,255,0.18);
 }
+
+
+/* Solid graphite Welcome background — no blur, vibrancy, acrylic, or transparency. */
+html, body, #root {
+  background: #29292D !important;
+}
+.welcome-shell,
+.welcome-shell .workspace,
+.welcome-shell .main-panel,
+.welcome-shell .welcome-workspace,
+.welcome-shell .welcome-page,
+.welcome-shell .welcome-left,
+.welcome-shell .welcome-right {
+  background: #29292D !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.welcome-shell .welcome-right {
+  border-left: 1px solid #45454A !important;
+}
+.welcome-shell .welcome-action {
+  background: #38383D !important;
+  border: 1px solid #4A4A50 !important;
+}
+.welcome-shell .welcome-action:hover {
+  background: #45454B !important;
+}
+.welcome-shell .recent-heading {
+  border-bottom-color: #48484D !important;
+}
+.welcome-shell .welcome-message {
+  background: #3A3A40 !important;
+  border-color: #55555B !important;
+}
