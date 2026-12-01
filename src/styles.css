@@ -342,3 +342,39 @@ html, body, #root {
   background: rgba(35,35,39,0.70);
   border-color: rgba(255,255,255,0.20);
 }
+
+/* Let the native macOS vibrancy / Windows Acrylic material remain visible. */
+.welcome-shell,
+.welcome-shell .workspace,
+.welcome-shell .main-panel,
+.welcome-shell .welcome-page {
+  background: transparent !important;
+}
+.welcome-shell .welcome-left {
+  background: rgba(20, 20, 23, 0.14) !important;
+}
+.welcome-shell .welcome-right {
+  background: rgba(22, 25, 26, 0.12) !important;
+  border-left: 1px solid rgba(255,255,255,0.16);
+}
+.welcome-shell .welcome-action {
+  background: rgba(78, 78, 82, 0.24) !important;
+  border-color: rgba(255,255,255,0.20);
+  box-shadow: inset 0 1px rgba(255,255,255,0.12);
+}
+.welcome-shell .welcome-action:hover {
+  background: rgba(98, 98, 104, 0.34) !important;
+}
+.welcome-shell .recent-heading {
+  border-bottom-color: rgba(255,255,255,0.20);
+}
+.welcome-shell {
+  border-radius: 12px;
+  overflow: hidden;
+}
+.welcome-shell .workspace,
+.welcome-shell .main-panel,
+.welcome-shell .welcome-page {
+  border-radius: inherit;
+  overflow: hidden;
+}
