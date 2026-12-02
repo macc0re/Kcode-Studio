@@ -66,6 +66,145 @@ ipcMain.handle("kcode:create-project", async (event, input) => {
   }
 });
 
+
+const { promisify } = require("node:util");
+const execFileAsync = promisify(execFile);
+const MAX_FILE_BYTES = 1024 * 1024;
+const ignoredDirectories = new Set([".git", "node_modules", ".build", "DerivedData", "dist", "release"]);
+
+function projectRoot(value) {
+  if (!value || typeof value !== "string") throw new Error("No project is open.");
+  return path.resolve(value);
+}
+function inside(root, candidate) {
+  const relative = path.relative(root, candidate);
+  return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
+}
+async function safeProjectPath(rootValue, relativeValue) {
+  const root = await fs.realpath(projectRoot(rootValue));
+  const candidate = path.resolve(root, String(relativeValue || ""));
+  if (!inside(root, candidate)) throw new Error("Path is outside the project.");
+  const parent = await fs.realpath(path.dirname(candidate)).catch(() => null);
+  if (parent && !inside(root, parent)) throw new Error("Path is outside the project.");
+  return { root, candidate };
+}
+async function git(project, args, options = {}) {
+  try {
+    const result = await execFileAsync("git", args, {
+      cwd: projectRoot(project), windowsHide: true, timeout: options.timeout || 120000,
+      maxBuffer: 4 * 1024 * 1024, encoding: "utf8"
+    });
+    return { stdout: result.stdout || "", stderr: result.stderr || "" };
+  } catch (error) {
+    if (error.code === "ENOENT") throw new Error("Git was not found. Install Git for Windows and restart Kcode Studio.");
+    throw new Error((error.stderr || error.message || "Git command failed").trim());
+  }
+}
+async function addRecentProject(projectPath) {
+  const file = path.join(app.getPath("userData"), "recent-projects.json");
+  let recent = [];
+  try { recent = JSON.parse(await fs.readFile(file, "utf8")); } catch {}
+  recent = [projectPath, ...recent.filter(item => item !== projectPath)].slice(0, 12);
+  await fs.mkdir(path.dirname(file), { recursive: true });
+  await fs.writeFile(file, JSON.stringify(recent, null, 2), "utf8");
+}
+async function getRecentProjects() {
+  const file = path.join(app.getPath("userData"), "recent-projects.json");
+  try {
+    const items = JSON.parse(await fs.readFile(file, "utf8"));
+    const valid = [];
+    for (const item of items) {
+      try { const stat = await fs.stat(item); if (stat.isDirectory()) valid.push(item); } catch {}
+    }
+    return valid;
+  } catch { return []; }
+}
+ipcMain.handle("kcode:open-project", async (event) => {
+  const choice = await dialog.showOpenDialog(BrowserWindow.fromWebContents(event.sender), {
+    title: "Open Existing Project", properties: ["openDirectory"]
+  });
+  if (choice.canceled || !choice.filePaths[0]) return { canceled: true };
+  const selected = await fs.realpath(choice.filePaths[0]);
+  await addRecentProject(selected);
+  return { path: selected };
+});
+ipcMain.handle("kcode:get-recent-projects", async () => getRecentProjects());
+ipcMain.handle("kcode:clone-repository", async (event, input) => {
+  const url = String(input && input.url || "").trim();
+  if (!/^https:\/\/(github\.com|www\.github\.com)\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\.git)?$/.test(url) &&
+      !/^git@github\.com:[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+(?:\.git)?$/.test(url)) {
+    return { error: "Enter a valid GitHub HTTPS or SSH repository URL." };
+  }
+  const choice = await dialog.showOpenDialog(BrowserWindow.fromWebContents(event.sender), {
+    title: "Choose a destination for the repository", properties: ["openDirectory", "createDirectory"]
+  });
+  if (choice.canceled || !choice.filePaths[0]) return { canceled: true };
+  const repoName = url.split(/[/:]/).pop().replace(/\.git$/, "");
+  const destination = path.join(choice.filePaths[0], repoName);
+  try {
+    await execFileAsync("git", ["clone", "--", url, destination], {
+      windowsHide: true, timeout: 600000, maxBuffer: 8 * 1024 * 1024, encoding: "utf8"
+    });
+    await addRecentProject(destination);
+    return { path: destination };
+  } catch (error) {
+    if (error.code === "ENOENT") return { error: "Git was not found. Install Git for Windows and restart Kcode Studio." };
+    return { error: (error.stderr || error.message || "Clone failed").trim() };
+  }
+});
+ipcMain.handle("kcode:list-files", async (_event, input) => {
+  const root = await fs.realpath(projectRoot(input && input.projectPath));
+  const output = [];
+  async function walk(folder, prefix = "") {
+    const entries = await fs.readdir(folder, { withFileTypes: true });
+    entries.sort((a, b) => Number(b.isDirectory()) - Number(a.isDirectory()) || a.name.localeCompare(b.name));
+    for (const entry of entries) {
+      if (entry.isDirectory() && ignoredDirectories.has(entry.name)) continue;
+      const relative = prefix ? path.posix.join(prefix, entry.name) : entry.name;
+      output.push({ name: entry.name, path: relative, directory: entry.isDirectory() });
+      if (entry.isDirectory() && output.length < 1500) await walk(path.join(folder, entry.name), relative);
+      if (output.length >= 1500) return;
+    }
+  }
+  await walk(root);
+  return output;
+});
+ipcMain.handle("kcode:read-file", async (_event, input) => {
+  const { candidate } = await safeProjectPath(input && input.projectPath, input && input.filePath);
+  const stat = await fs.stat(candidate);
+  if (!stat.isFile()) throw new Error("The selected path is not a file.");
+  if (stat.size > MAX_FILE_BYTES) throw new Error("This file is larger than the 1 MB editor limit.");
+  return { content: await fs.readFile(candidate, "utf8") };
+});
+ipcMain.handle("kcode:write-file", async (_event, input) => {
+  const { candidate } = await safeProjectPath(input && input.projectPath, input && input.filePath);
+  if (Buffer.byteLength(String(input && input.content || ""), "utf8") > MAX_FILE_BYTES) throw new Error("This file exceeds the 1 MB editor limit.");
+  const stat = await fs.stat(candidate);
+  if (!stat.isFile()) throw new Error("The selected path is not a file.");
+  await fs.writeFile(candidate, String(input.content || ""), "utf8");
+  return { saved: true };
+});
+ipcMain.handle("kcode:git", async (_event, input) => {
+  const project = projectRoot(input && input.projectPath);
+  const action = String(input && input.action || "status");
+  if (action === "status") {
+    const result = await git(project, ["status", "--short", "--branch"]);
+    const branch = (await git(project, ["branch", "--show-current"])).stdout.trim() || "HEAD";
+    return { branch, status: result.stdout };
+  }
+  if (action === "fetch") { await git(project, ["fetch", "--all", "--prune"], { timeout: 600000 }); return { message: "Fetch completed." }; }
+  if (action === "pull") { await git(project, ["pull", "--ff-only"], { timeout: 600000 }); return { message: "Pull completed." }; }
+  if (action === "push") { await git(project, ["push"], { timeout: 600000 }); return { message: "Push completed." }; }
+  if (action === "commit") {
+    const message = String(input && input.message || "").trim();
+    if (!message) throw new Error("Enter a commit message.");
+    await git(project, ["add", "-A"]);
+    await git(project, ["commit", "-m", message]);
+    return { message: "Commit created." };
+  }
+  throw new Error("Unsupported Git action.");
+});
+
 function createWindow() {
   const isMac = process.platform === "darwin";
   const isWindows = process.platform === "win32";
