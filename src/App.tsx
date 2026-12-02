@@ -31,6 +31,11 @@ function App() {
   const [deployment, setDeployment] = useState("17.0");
   const [assistantPrompt, setAssistantPrompt] = useState("");
   const [welcomeMessage, setWelcomeMessage] = useState("");
+  const [showNewProject, setShowNewProject] = useState(false);
+  const [newProjectName, setNewProjectName] = useState("MyApp");
+  const [newBundleId, setNewBundleId] = useState("com.example.myapp");
+  const [newProjectPlatform, setNewProjectPlatform] = useState("iOS");
+  const [creatingProject, setCreatingProject] = useState(false);
 
   const navItems: { label: Section; icon: typeof LayoutDashboard }[] = [
     { label: "Welcome", icon: LayoutDashboard },
@@ -83,7 +88,7 @@ function App() {
                 <p>Version 0.1.0</p>
               </div>
               <div className="welcome-actions">
-                <button className="welcome-action" onClick={async () => { const name = window.prompt("Product Name", "MyApp"); if (!name) return; const bundleId = window.prompt("Organization Identifier", "com.example.myapp"); if (!bundleId) return; const result = await window.kcode.createProject({ name, bundleId, platform: "iOS", interface: "SwiftUI" }); if (result.error) setWelcomeMessage(result.error); else if (result.path) { setProjectName(name); setBundleId(bundleId); setWelcomeMessage("Created project at " + result.path); setSection("Editor"); } }}>
+                <button className="welcome-action" onClick={() => { setNewProjectName("MyApp"); setNewBundleId("com.example.myapp"); setShowNewProject(true); }}>
                   <Plus size={15}/><span>Create New Project...</span>
                 </button>
                 <button className="welcome-action" onClick={() => setWelcomeMessage("Clone Git Repository is not implemented yet.")}>
@@ -101,6 +106,56 @@ function App() {
             {welcomeMessage && <div className="welcome-message" role="status"><span>{welcomeMessage}</span><button onClick={() => setWelcomeMessage("")} aria-label="Dismiss"><X size={13}/></button></div>}
           </section>}
 
+          {showNewProject && <div className="project-modal-backdrop" role="presentation">
+            <section className="project-modal" role="dialog" aria-modal="true" aria-labelledby="new-project-title">
+              <header className="project-modal-header">
+                <div><div className="project-modal-eyebrow">NEW PROJECT</div><h2 id="new-project-title">Choose a template for your new project</h2></div>
+                <button className="project-modal-close" onClick={() => setShowNewProject(false)} aria-label="Close"><X size={17}/></button>
+              </header>
+              <div className="project-modal-body">
+                <aside className="template-sidebar">
+                  <div className="template-category">Platforms</div>
+                  <div className="template-category-item selected"><Smartphone size={15}/> iOS</div>
+                  <div className="template-category-item disabled"><Cloud size={15}/> macOS <span>Later</span></div>
+                </aside>
+                <div className="template-results">
+                  <div className="template-section-label">APPLICATION</div>
+                  <div className="template-card selected">
+                    <div className="template-card-icon"><Smartphone size={25}/></div>
+                    <div><strong>App</strong><span>A SwiftUI app with a standard application lifecycle.</span></div>
+                    <span className="template-check">✓</span>
+                  </div>
+                  <div className="template-details">
+                    <strong>App</strong>
+                    <p>Create an app for iPhone and iPad using SwiftUI. You can add views, assets, and app logic as your project grows.</p>
+                    <div className="template-meta"><span>Interface</span><strong>SwiftUI</strong><span>Language</span><strong>Swift</strong></div>
+                  </div>
+                </div>
+              </div>
+              <div className="project-options">
+                <div className="project-options-title">Project Configuration</div>
+                <div className="project-form-grid">
+                  <label>Product Name<input value={newProjectName} onChange={e => setNewProjectName(e.target.value)} autoFocus /></label>
+                  <label>Organization Identifier<input value={newBundleId} onChange={e => setNewBundleId(e.target.value)} /></label>
+                  <label>Platform<select value={newProjectPlatform} onChange={e => setNewProjectPlatform(e.target.value)}><option value="iOS">iOS</option><option value="iPadOS">iPadOS</option></select></label>
+                  <label>Interface<select value="SwiftUI" disabled><option>SwiftUI</option></select></label>
+                  <label>Language<select value="Swift" disabled><option>Swift</option></select></label>
+                </div>
+              </div>
+              <footer className="project-modal-footer">
+                <span>Next, Kcode will ask where to save the project.</span>
+                <div><button className="project-cancel" onClick={() => setShowNewProject(false)} disabled={creatingProject}>Cancel</button>
+                <button className="project-create" disabled={creatingProject || !newProjectName.trim() || !newBundleId.trim()} onClick={async () => {
+                  setCreatingProject(true);
+                  const result = await window.kcode.createProject({ name: newProjectName, bundleId: newBundleId, platform: newProjectPlatform, interface: "SwiftUI" });
+                  setCreatingProject(false);
+                  if (result.canceled) return;
+                  if (result.error) { setWelcomeMessage(result.error); return; }
+                  if (result.path) { setProjectName(newProjectName); setBundleId(newBundleId); setWelcomeMessage("Created project at " + result.path); setShowNewProject(false); setSection("Editor"); }
+                }}>{creatingProject ? "Creating..." : "Next"}</button></div>
+              </footer>
+            </section>
+          </div>}
           {section === "Editor" && <section className="editor-view">
             <div className="editor-toolbar"><div><FileCode2 size={15}/><strong>{activeFile}</strong><span className="muted">· Swift</span></div><div className="editor-tools"><button className="toolbar-button"><Search size={14}/></button><button className="toolbar-button"><Sparkles size={14}/></button></div></div>
             <div className="code-area"><div className="line-numbers">{Array.from({length: 19}, (_, i) => <span key={i}>{i + 1}</span>)}</div><pre><code><span className="tok-purple">import</span> <span className="tok-blue">SwiftUI</span>{"\n\n"}<span className="tok-purple">struct</span> <span className="tok-yellow">ContentView</span>: <span className="tok-blue">View</span> {"{"}{"\n"}{"    "}<span className="tok-purple">var</span> body: <span className="tok-purple">some</span> <span className="tok-blue">View</span> {"{"}{"\n"}{"        "}<span className="tok-blue">VStack</span> {"{"}{"\n"}{"            "}<span className="tok-blue">Image</span>(systemName: <span className="tok-green">"swift"</span>){"\n"}{"                "}.font(.largeTitle){"\n"}{"                "}.foregroundStyle(.tint){"\n\n"}{"            "}<span className="tok-blue">Text</span>(<span className="tok-green">"Hello, Kcode Studio!"</span>){"\n"}{"                "}.font(.title){"\n\n"}{"            "}<span className="tok-blue">Text</span>(<span className="tok-green">"Your next app starts here."</span>){"\n"}{"                "}.foregroundStyle(.secondary){"\n"}{"        "}.padding(){"\n"}{"    "}{"}"}{"\n"}{"}"}{"\n"}</code></pre></div>
