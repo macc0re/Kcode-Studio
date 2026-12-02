@@ -343,3 +343,31 @@ html, body, #root {
   background: rgba(35,35,39,0.82);
   border-color: rgba(255,255,255,0.20);
 }
+
+
+/* Xcode-style New Project assistant */
+.project-modal-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:24px;background:rgba(0,0,0,.58);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.project-modal{width:min(790px,100%);max-height:min(760px,94vh);overflow:auto;background:#29292d;border:1px solid #55555b;border-radius:12px;box-shadow:0 24px 80px #0009;color:#f3f3f5;display:flex;flex-direction:column}
+.project-modal-header{display:flex;align-items:flex-start;justify-content:space-between;padding:22px 25px 18px;border-bottom:1px solid #45454a}
+.project-modal-eyebrow,.template-section-label{font-size:10px;letter-spacing:1px;color:#9b9ba2;font-weight:650}
+.project-modal-header h2{font-size:19px;font-weight:600;margin:7px 0 0;letter-spacing:-.25px}
+.project-modal-close{border:0;background:transparent;color:#aaaab1;padding:5px;border-radius:5px}.project-modal-close:hover{background:#414146;color:white}
+.project-modal-body{display:grid;grid-template-columns:165px 1fr;min-height:250px}
+.template-sidebar{padding:18px 12px;border-right:1px solid #44444a;background:#242427}
+.template-category{padding:0 9px 9px;color:#88888f;font-size:10px;font-weight:650;text-transform:uppercase;letter-spacing:.7px}
+.template-category-item{height:34px;display:flex;align-items:center;gap:9px;padding:0 9px;border-radius:6px;color:#e7e7eb;font-size:12px}
+.template-category-item.selected{background:#3c3c42}.template-category-item.disabled{color:#77777e}.template-category-item span{margin-left:auto;font-size:9px}
+.template-results{padding:18px 20px}.template-card{margin-top:10px;padding:13px;display:flex;align-items:center;gap:13px;border:1px solid #0a84ff;border-radius:8px;background:#303b49}
+.template-card-icon{width:44px;height:44px;border-radius:9px;background:#435a73;display:grid;place-items:center;color:#c4e0ff;flex-shrink:0}
+.template-card>div:nth-child(2){display:flex;flex-direction:column;gap:5px}.template-card strong{font-size:13px}.template-card span{font-size:11px;color:#c0c9d3;line-height:1.4}.template-check{margin-left:auto;color:#8bc3ff;font-size:17px}
+.template-details{padding:17px 2px 0}.template-details>strong{font-size:12px}.template-details p{font-size:11px;line-height:1.55;color:#b1b1b8;max-width:480px;margin:7px 0 13px}
+.template-meta{display:grid;grid-template-columns:85px 1fr 70px 1fr;gap:7px;font-size:10px}.template-meta span{color:#88888f}.template-meta strong{font-weight:500;color:#dedee2}
+.project-options{padding:17px 25px 19px;border-top:1px solid #45454a}.project-options-title{font-size:12px;font-weight:600;margin-bottom:13px}
+.project-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}.project-form-grid label{display:flex;flex-direction:column;gap:6px;font-size:10px;color:#c4c4ca}
+.project-form-grid input,.project-form-grid select{height:32px;padding:0 9px;border-radius:5px;border:1px solid #505057;background:#1f1f22;color:#f1f1f3;font:12px inherit;outline:none}
+.project-form-grid input:focus,.project-form-grid select:focus{border-color:#0a84ff}.project-form-grid select:disabled{opacity:.72}
+.project-modal-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 25px;border-top:1px solid #45454a;background:#252528}
+.project-modal-footer>span{font-size:10px;color:#9999a0}.project-modal-footer>div{display:flex;gap:9px}
+.project-cancel,.project-create{height:31px;min-width:75px;padding:0 13px;border-radius:6px;font-size:11px;font-weight:550}
+.project-cancel{background:#3b3b40;border:1px solid #55555b;color:#eee}.project-create{background:#0a84ff;border:1px solid #168cff;color:white}.project-create:disabled{opacity:.5}.project-cancel:disabled{opacity:.5}
+@media(max-width:650px){.project-modal-backdrop{padding:10px}.project-modal-body{grid-template-columns:1fr}.template-sidebar{display:none}.project-modal-header{padding:17px}.project-options{padding:15px 17px}.project-modal-footer{padding:12px 17px;align-items:flex-end;flex-direction:column}.project-form-grid{grid-template-columns:1fr}}
