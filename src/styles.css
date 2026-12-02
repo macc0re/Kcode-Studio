@@ -371,3 +371,31 @@ html, body, #root {
 .project-cancel,.project-create{height:31px;min-width:75px;padding:0 13px;border-radius:6px;font-size:11px;font-weight:550}
 .project-cancel{background:#3b3b40;border:1px solid #55555b;color:#eee}.project-create{background:#0a84ff;border:1px solid #168cff;color:white}.project-create:disabled{opacity:.5}.project-cancel:disabled{opacity:.5}
 @media(max-width:650px){.project-modal-backdrop{padding:10px}.project-modal-body{grid-template-columns:1fr}.template-sidebar{display:none}.project-modal-header{padding:17px}.project-options{padding:15px 17px}.project-modal-footer{padding:12px 17px;align-items:flex-end;flex-direction:column}.project-form-grid{grid-template-columns:1fr}}
+
+
+/* Project navigator, real source editor and source-control workflow */
+.recent-project-list{display:flex;flex-direction:column;gap:5px;padding:12px 0;max-height:calc(100% - 36px);overflow:auto}
+.recent-project-list button{display:flex;align-items:center;gap:10px;text-align:left;padding:9px;border:1px solid transparent;border-radius:6px;background:#ffffff0a;color:#e8e8eb}
+.recent-project-list button:hover{background:#ffffff16;border-color:#ffffff18}
+.recent-project-list button>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.recent-project-list strong{font-size:11px;font-weight:600}
+.recent-project-list small{font-size:9px;color:#a5a5ad;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:360px}
+.real-code-editor{flex:1;min-height:0;display:flex;background:#1e1e20}
+.real-code-editor textarea{width:100%;height:100%;resize:none;border:0;outline:0;background:transparent;color:#e5e5e9;padding:20px 24px;font:13px/1.65 "SFMono-Regular",Consolas,"Cascadia Code",monospace;tab-size:4;white-space:pre;overflow:auto}
+.editor-placeholder{flex:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#92929a;font-size:12px}
+.dirty-indicator{color:#e5b65c;font-size:10px;margin-left:5px}
+.source-control-view{padding:30px;overflow:auto;flex:1;min-height:0}
+.source-actions{display:flex;gap:8px;align-items:center;margin:18px 0}
+.source-actions .primary-button{min-width:72px}
+.git-status-output{margin:12px 0 0;padding:14px;background:#1d1d20;border:1px solid #3d3d43;border-radius:6px;color:#d0d0d5;font:12px/1.6 "SFMono-Regular",Consolas,monospace;white-space:pre-wrap;min-height:75px}
+.commit-row{display:flex;gap:9px}
+.commit-row input,.clone-form input{flex:1;min-width:0;height:34px;padding:0 10px;border:1px solid #505057;border-radius:5px;background:#1f1f22;color:#f1f1f3;font-size:12px;outline:none}
+.commit-row input:focus,.clone-form input:focus{border-color:#0a84ff}
+.source-message{font-size:11px;color:#b8d8ff;margin:12px 0}
+.clone-form{padding:22px 25px 28px;display:flex;flex-direction:column;gap:10px}
+.clone-form label{display:flex;flex-direction:column;gap:7px;font-size:11px;color:#c4c4ca}
+.clone-form p{font-size:10px;color:#9999a0;margin:0}
+.project-modal-footer .project-create:disabled{cursor:not-allowed}
+.file-item{max-width:100%;overflow:hidden}
+.file-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media(max-width:760px){.source-control-view{padding:18px}.source-actions{flex-wrap:wrap}.commit-row{flex-direction:column}.recent-project-list small{max-width:220px}}
